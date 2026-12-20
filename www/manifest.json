@@ -3,8 +3,8 @@
   "short_name": "AimPulse Pro",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070B16",
-  "theme_color": "#070B16",
+  "background_color": "#080A10",
+  "theme_color": "#080A10",
   "dir": "rtl",
   "lang": "ar"
 }

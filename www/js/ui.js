@@ -1,177 +1,102 @@
 (function () {
   const ICONS = {
-    target: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
-    flame: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2c1 4-3 6-3 10a4 4 0 0 0 8 0c0-2-1-3.5-2-4.5 3 1.5 5 4.5 5 7.5a8 8 0 1 1-16 0c0-5 4-8.5 8-13z"/></svg>',
-    crosshair: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
-    track: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12c2.5-4.5 6-6 9-6s6.5 1.5 9 6c-2.5 4.5-6 6-9 6s-6.5-1.5-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg>',
-    bolt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    recoil: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 19h14"/></svg>',
-    sliders: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2"/></svg>',
-    chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>',
-    gear: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+    flame: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 4-3 6-3 10a4 4 0 0 0 8 0c0-2-1-3.5-2-4.5 3 1.5 5 4.5 5 7.5a8 8 0 1 1-16 0c0-5 4-8.5 8-13z"/></svg>',
+    crosshair: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+    track: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12c2.5-4.5 6-6 9-6s6.5 1.5 9 6c-2.5 4.5-6 6-9 6s-6.5-1.5-9-6z"/><circle cx="12" cy="12" r="2.4"/></svg>',
+    bolt: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    recoil: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 19h14"/></svg>',
+    sliders: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2"/></svg>',
+    chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>',
+    gear: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    flick: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
 
   function showToast(msg) {
     const el = document.getElementById('toast-bar');
     if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2300);
   }
 
-  function createCustomSelect(containerEl, options, selectedVal, onChange) {
-    if (!containerEl) return;
-    containerEl.innerHTML = '';
-    const wrapper = document.createElement('div');
-    wrapper.className = 'custom-select';
+  function createCustomSelect(host, opts, val, onChange) {
+    if (!host) return;
+    host.innerHTML = '';
+    const w = document.createElement('div'); w.className = 'c-select';
+    const cur = opts.find((o) => String(o.value) === String(val)) || opts[0];
+    const trg = document.createElement('button'); trg.type = 'button'; trg.className = 'c-trigger';
+    trg.innerHTML = '<span>' + (cur ? cur.label : '') + '</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>';
 
-    const curOpt = options.find((o) => String(o.value) === String(selectedVal)) || options[0];
-
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'custom-select-trigger';
-    trigger.innerHTML = '<span>' + (curOpt ? curOpt.label : '') + '</span><span>▾</span>';
-
-    const menu = document.createElement('div');
-    menu.className = 'custom-select-menu';
-
-    options.forEach((opt) => {
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'custom-select-option' + (String(opt.value) === String(selectedVal) ? ' selected' : '');
-      item.innerHTML = '<span>' + opt.label + '</span>' + (String(opt.value) === String(selectedVal) ? '<span>✓</span>' : '');
-      item.addEventListener('click', (e) => {
-        e.stopPropagation();
-        window.AimAudio.click();
-        wrapper.classList.remove('open');
-        createCustomSelect(containerEl, options, opt.value, onChange);
-        if (typeof onChange === 'function') onChange(opt.value);
+    const menu = document.createElement('div'); menu.className = 'c-menu';
+    opts.forEach((o) => {
+      const b = document.createElement('button'); b.type = 'button';
+      const sel = String(o.value) === String(val);
+      b.className = 'c-opt' + (sel ? ' selected' : '');
+      b.innerHTML = '<span>' + o.label + '</span>' + (sel ? '<span>✓</span>' : '');
+      b.addEventListener('click', (e) => {
+        e.stopPropagation(); window.AimAudio.click(); w.classList.remove('open');
+        createCustomSelect(host, opts, o.value, onChange);
+        if (onChange) onChange(o.value);
       });
-      menu.appendChild(item);
+      menu.appendChild(b);
     });
 
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      window.AimAudio.click();
-      document.querySelectorAll('.custom-select.open').forEach((el) => {
-        if (el !== wrapper) el.classList.remove('open');
-      });
-      wrapper.classList.toggle('open');
+    trg.addEventListener('click', (e) => {
+      e.stopPropagation(); window.AimAudio.click();
+      document.querySelectorAll('.c-select.open').forEach((x) => { if (x !== w) x.classList.remove('open'); });
+      w.classList.toggle('open');
     });
-
-    wrapper.appendChild(trigger);
-    wrapper.appendChild(menu);
-    containerEl.appendChild(wrapper);
+    w.appendChild(trg); w.appendChild(menu); host.appendChild(w);
   }
 
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.custom-select.open').forEach((el) => el.classList.remove('open'));
-  });
+  document.addEventListener('click', () => document.querySelectorAll('.c-select.open').forEach((x) => x.classList.remove('open')));
 
-  function renderSensitivityRows(containerEl, sensObj, onUpdate) {
-    if (!containerEl) return;
-    containerEl.innerHTML = '';
-    const scopes = window.AimStorage.SCOPES;
-
-    scopes.forEach((sc) => {
-      const row = document.createElement('div');
-      row.className = 'sens-row';
-      row.innerHTML = '<div class="sens-row-title">' + sc.label + '</div>';
-
-      const sliders = document.createElement('div');
-      sliders.className = 'sens-sliders';
-
-      const specs = [
-        { group: 'camera', label: 'الكاميرا', max: 300 },
-        { group: 'ads', label: 'ADS (التصويب)', max: 300 },
-        { group: 'gyro', label: 'الجايروسكوب', max: 400 }
-      ];
-
-      specs.forEach((sp) => {
-        const val = Number(sensObj[sp.group][sc.id] || 50);
-        const box = document.createElement('div');
-        box.className = 'slider-box';
-
-        const head = document.createElement('div');
-        head.className = 'slider-head';
-        const lbl = document.createElement('span');
-        lbl.textContent = sp.label;
-        const num = document.createElement('strong');
-        num.textContent = String(val);
-        head.appendChild(lbl);
-        head.appendChild(num);
-
-        const input = document.createElement('input');
-        input.type = 'range';
-        input.min = '1';
-        input.max = String(sp.max);
-        input.value = String(val);
-        input.addEventListener('input', () => {
-          const n = Number(input.value);
-          num.textContent = String(n);
-          sensObj[sp.group][sc.id] = n;
-          if (typeof onUpdate === 'function') onUpdate();
-        });
-
-        box.appendChild(head);
-        box.appendChild(input);
-        sliders.appendChild(box);
+  function renderSensitivityGroup(host, sensTable, maxVal, onUpdate) {
+    if (!host) return;
+    host.innerHTML = '';
+    window.AimStorage.SCOPES.forEach((sc) => {
+      const val = Number(sensTable[sc.id] || 60);
+      const item = document.createElement('div'); item.className = 'sens-item';
+      item.innerHTML = '<div class="sens-item-head"><span>' + sc.label + '</span><span class="sens-val-badge">' + val + '</span></div>';
+      const inp = document.createElement('input');
+      inp.type = 'range'; inp.min = '1'; inp.max = String(maxVal); inp.value = String(val);
+      const badge = item.querySelector('.sens-val-badge');
+      inp.addEventListener('input', () => {
+        const n = Number(inp.value);
+        badge.textContent = String(n);
+        sensTable[sc.id] = n;
+        if (onUpdate) onUpdate();
       });
-
-      row.appendChild(sliders);
-      containerEl.appendChild(row);
+      item.appendChild(inp); host.appendChild(item);
     });
   }
 
-  function renderHistoryChart(containerEl, history) {
-    if (!containerEl) return;
+  function renderTrendChart(host, history) {
+    if (!host) return;
     if (!history || history.length < 2) {
-      containerEl.innerHTML = '<div class="field-hint" style="text-align:center;padding:1.2rem;">أكمل جلستين على الأقل لعرض منحنى التطوّر.</div>';
+      host.innerHTML = '<div class="sub-note" style="text-align:center;padding:1.4rem;">أكمل جلستين على الأقل لعرض مخطط تطور الأداء.</div>';
       return;
     }
-
-    const items = history.slice(0, 10).reverse();
-    const w = 640;
-    const h = 170;
-    const padX = 36;
-    const padY = 22;
-    const innerW = w - padX * 2;
-    const innerH = h - padY * 2;
-
-    const pts = items.map((s, idx) => {
-      const x = padX + (items.length === 1 ? innerW / 2 : (idx / (items.length - 1)) * innerW);
+    const items = history.slice(0, 12).reverse();
+    const w = 620, h = 165, px = 34, py = 22, iw = w - px * 2, ih = h - py * 2;
+    const pts = items.map((s, i) => {
       const acc = Math.max(0, Math.min(100, Number(s.accuracyPct) || 0));
-      const y = padY + innerH - (acc / 100) * innerH;
-      return { x, y, acc };
+      return { x: px + (i / (items.length - 1)) * iw, y: py + ih - (acc / 100) * ih, acc };
     });
-
-    const linePath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
-    const areaPath = linePath + ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + (padY + innerH) + ' L' + pts[0].x.toFixed(1) + ',' + (padY + innerH) + ' Z';
-
-    const circles = pts.map((p) =>
-      '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#00E5FF" stroke="#070B16" stroke-width="2"/>' +
-      '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 9).toFixed(1) + '" fill="#E2E8F0" font-size="11" text-anchor="middle">' + p.acc + '%</text>'
-    ).join('');
-
-    containerEl.innerHTML =
-      '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
-        '<defs><linearGradient id="accGrad" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#00E5FF" stop-opacity="0.34"/>' +
-          '<stop offset="100%" stop-color="#00E5FF" stop-opacity="0.0"/>' +
-        '</linearGradient></defs>' +
-        '<line x1="' + padX + '" y1="' + (padY + innerH) + '" x2="' + (w - padX) + '" y2="' + (padY + innerH) + '" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>' +
-        '<path d="' + areaPath + '" fill="url(#accGrad)"/>' +
-        '<path d="' + linePath + '" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-        circles +
-      '</svg>';
+    const path = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+    const area = path + ' L' + pts[pts.length - 1].x.toFixed(1) + ',' + (py + ih) + ' L' + pts[0].x.toFixed(1) + ',' + (py + ih) + ' Z';
+    const dots = pts.map((p) => '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.2" fill="#00D9FF" stroke="#080A10" stroke-width="2"/><text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) + '" fill="#F4F7FF" font-size="11" text-anchor="middle">' + p.acc + '%</text>').join('');
+    host.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00D9FF" stop-opacity="0.32"/><stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/></linearGradient></defs><line x1="' + px + '" y1="' + (py + ih) + '" x2="' + (w - px) + '" y2="' + (py + ih) + '" stroke="#293244" stroke-width="1"/><path d="' + area + '" fill="url(#tg)"/><path d="' + path + '" fill="none" stroke="#00D9FF" stroke-width="2.8" stroke-linecap="round"/>' + dots + '</svg>';
   }
 
-  window.AimUI = {
-    ICONS,
-    showToast,
-    createCustomSelect,
-    renderSensitivityRows,
-    renderHistoryChart
-  };
+  function showConfirm(title, msg, onConfirm) {
+    const m = document.getElementById('confirm-modal');
+    if (!m) return;
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-msg').textContent = msg;
+    m.classList.remove('hidden');
+    document.getElementById('confirm-ok-btn').onclick = () => { window.AimAudio.click(); m.classList.add('hidden'); onConfirm(); };
+    document.getElementById('confirm-cancel-btn').onclick = () => { window.AimAudio.click(); m.classList.add('hidden'); };
+  }
+
+  window.AimUI = { ICONS, showToast, createCustomSelect, renderSensitivityGroup, renderTrendChart, showConfirm };
 })();
