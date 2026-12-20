@@ -1,0 +1,90 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies and prepare game engine assets
+        run: |
+          npm install
+          node scripts/prepare-assets.js
+
+      - name: Add Android platform
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+
+      - name: Process App Icon with ImageMagick (no cropping)
+        run: |
+          if [ -f "resources/icon.png" ]; then
+            sudo apt-get update
+            sudo apt-get install -y imagemagick
+            IM_CMD=$(command -v magick || command -v convert)
+            RES_DIR="android/app/src/main/res"
+            process_density() {
+              DENSITY=$1
+              SZ=$2
+              FG=$3
+              PAD_SZ=$(( FG * 68 / 100 ))
+              mkdir -p "${RES_DIR}/mipmap-${DENSITY}"
+              $IM_CMD resources/icon.png -background transparent -gravity center -resize "${SZ}x${SZ}" -extent "${SZ}x${SZ}" "${RES_DIR}/mipmap-${DENSITY}/ic_launcher.png"
+              $IM_CMD resources/icon.png -background transparent -gravity center -resize "${SZ}x${SZ}" -extent "${SZ}x${SZ}" "${RES_DIR}/mipmap-${DENSITY}/ic_launcher_round.png"
+              $IM_CMD resources/icon.png -background transparent -gravity center -resize "${PAD_SZ}x${PAD_SZ}" -extent "${FG}x${FG}" "${RES_DIR}/mipmap-${DENSITY}/ic_launcher_foreground.png"
+            }
+            process_density mdpi 48 108
+            process_density hdpi 72 162
+            process_density xhdpi 96 216
+            process_density xxhdpi 144 324
+            process_density xxxhdpi 192 432
+          fi
+
+      - name: Patch Android XML and Manifest
+        run: node scripts/patch-android.js
+
+      - name: Sync Capacitor Web Assets
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AimPulse-Pro.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AimPulse-Pro-apk
+          path: AimPulse-Pro.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest AimPulse-Pro.apk --clobber
+          else
+            gh release create latest AimPulse-Pro.apk --title "AimPulse Pro Latest APK" --notes "Automatic Android build"
+          fi

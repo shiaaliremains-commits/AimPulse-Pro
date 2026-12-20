@@ -1,0 +1,10 @@
+{
+  "name": "AimPulse Pro — تحمية الأيم",
+  "short_name": "AimPulse Pro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070B16",
+  "theme_color": "#070B16",
+  "dir": "rtl",
+  "lang": "ar"
+}

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B16" />
+  <title>AimPulse Pro — تحمية الأيم</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>AimPulse Pro</h1>
+          <p id="brand-subtitle">تحمية الأيم ثلاثية الأبعاد</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="top-back-btn" class="back-btn hidden">الرئيسية</button>
+        <button type="button" id="top-sound-btn" class="icon-btn active" title="الصوت">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <button type="button" id="top-fullscreen-btn" class="icon-btn" title="ملء الشاشة">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="app-view">
+      <section class="hero-card">
+        <div class="hero-top">
+          <div>
+            <span class="hero-badge">تحمية ذكية قبل القيم · 5 دقائق</span>
+            <h2 class="hero-title">جهّز إيمك قبل دخول السكواد</h2>
+            <p class="hero-desc">جلسة متواصلة في ساحة تدريب 3D تتكيّف تلقائياً مع دقتك وسرعة استجابتك وتثبيت السكوب بدون اتصال إنترنت.</p>
+          </div>
+          <button type="button" id="hero-start-btn" class="cta-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>ابدأ التحمية</span>
+          </button>
+        </div>
+
+        <div class="hero-stages">
+          <div class="stage-pill"><span>00–01</span><strong>أهداف ثابتة</strong></div>
+          <div class="stage-pill"><span>01–02</span><strong>تتبّع الأهداف</strong></div>
+          <div class="stage-pill"><span>02–03</span><strong>نقل الأيم</strong></div>
+          <div class="stage-pill"><span>03–04</span><strong>سرعة الاستجابة</strong></div>
+          <div class="stage-pill"><span>04–05</span><strong>التحكم بالتصويب</strong></div>
+        </div>
+
+        <div class="hero-footer">
+          <div id="hero-profile-tags" class="profile-tags"></div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <h2>أقسام التدريب</h2>
+        <span>8 أقسام جاهزة للعمل</span>
+      </div>
+      <section id="sections-grid" class="cards-grid"></section>
+    </main>
+
+    <!-- REPORT VIEW -->
+    <section id="view-report" class="app-view hidden">
+      <div id="report-content" class="panel"></div>
+    </section>
+
+    <!-- SENSITIVITY LAB VIEW -->
+    <section id="view-senslab" class="app-view hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>اختبار ومقارنة الحساسية</h2>
+            <div class="field-hint">جرّب أكثر من إعداد داخل ساحة التدريب وقارن دقتك الفعلية</div>
+          </div>
+          <div style="width:min(100%, 15rem);">
+            <div id="lab-scope-select"></div>
+          </div>
+        </div>
+
+        <div id="lab-presets-grid" class="lab-cards"></div>
+
+        <div class="panel" style="background:var(--bg-card);margin-bottom:0.85rem;">
+          <div class="field-label" style="margin-bottom:0.55rem;">إضافة إعداد جديد للمقارنة</div>
+          <div class="form-grid">
+            <input type="text" id="lab-new-name" class="text-input" placeholder="اسم الإعداد (مثلاً: حساسية سكوب سريع)" />
+            <input type="number" id="lab-new-mult" class="text-input" value="110" min="40" max="200" placeholder="النسبة المئوية %" />
+            <button type="button" id="lab-add-preset-btn" class="cta-secondary">إضافة لقائمة الاختبار</button>
+          </div>
+        </div>
+
+        <div class="disclaimer-note">
+          المقارنة تعكس دقة استجابتك على أداة التدريب هنا فقط، ولا تدّعي تحديد الإعداد المثالي داخل اللعبة الأصلية.
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="app-view hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>سجل النتائج والتطوّر</h2>
+        </div>
+        <div id="history-chart-wrap" class="chart-wrap"></div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="app-view hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>إعدادات اللاعب والتحكم</h2>
+          <button type="button" id="set-save-btn" class="cta-primary" style="min-width:auto;padding:0.6rem 1.2rem;">حفظ الإعدادات</button>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:1rem;">
+          <div class="field-group">
+            <div class="field-label">اللعبة الرئيسية</div>
+            <div id="set-game-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="pubg">PUBG Mobile</button>
+              <button type="button" class="pill-btn" data-val="codm">COD Mobile</button>
+              <button type="button" class="pill-btn" data-val="other">أخرى</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">عدد الأصابع</div>
+            <div id="set-fingers-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="2">2 أصابع</button>
+              <button type="button" class="pill-btn" data-val="3">3 أصابع</button>
+              <button type="button" class="pill-btn" data-val="4">4 أصابع</button>
+              <button type="button" class="pill-btn" data-val="5+">5+ أصابع</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">الجايروسكوب</div>
+            <div id="set-gyro-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="off">إيقاف</button>
+              <button type="button" class="pill-btn" data-val="ads">ADS فقط</button>
+              <button type="button" class="pill-btn" data-val="always">دائماً</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">معدل الإطارات</div>
+            <div id="set-fps-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="30">30</button>
+              <button type="button" class="pill-btn" data-val="40">40</button>
+              <button type="button" class="pill-btn" data-val="60">60</button>
+              <button type="button" class="pill-btn" data-val="90">90</button>
+              <button type="button" class="pill-btn" data-val="120">120 FPS</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">أكثر ما تعاني منه داخل اللعبة</div>
+            <div id="set-weakness-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="slow">بطء التصويب</button>
+              <button type="button" class="pill-btn" data-val="overshoot">تجاوز الهدف</button>
+              <button type="button" class="pill-btn" data-val="tracking">ضعف التتبّع</button>
+              <button type="button" class="pill-btn" data-val="recoil">التحكم بالارتداد</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">طريقة إطلاق النار في الساحة</div>
+            <div id="set-firemode-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="both">زر الإطلاق + النقر</button>
+              <button type="button" class="pill-btn" data-val="button">زر الإطلاق فقط</button>
+              <button type="button" class="pill-btn" data-val="autofire">تلقائي عند التثبيت</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">محاور الجايروسكوب</div>
+            <div id="set-gyro-inv-pills" class="pill-group">
+              <button type="button" class="pill-btn" data-val="normal">عادي</button>
+              <button type="button" class="pill-btn" data-val="invX">عكس أفقي X</button>
+              <button type="button" class="pill-btn" data-val="invY">عكس عمودي Y</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">المؤثرات الصوتية</div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;">
+              <button type="button" id="set-sound-toggle" class="pill-btn">الأصوات: مفعّلة</button>
+              <div class="slider-box">
+                <div class="slider-head"><span>مستوى الصوت</span><strong id="set-sound-vol-lbl">72%</strong></div>
+                <input type="range" id="set-sound-vol" min="0" max="100" value="72" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-header" style="margin-top:0.8rem;">
+          <div>
+            <div class="field-label">حساسية الكاميرا وADS والجايروسكوب لكل سكوب</div>
+            <div class="field-hint">تُستخدم داخل ساحة التدريب فقط ولا تعدّل ملفات لعبتك</div>
+          </div>
+          <button type="button" id="set-apply-preset-btn" class="cta-secondary">تطبيق القيم الافتراضية للعبة</button>
+        </div>
+        <div id="set-sens-list" class="sens-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FIRST LAUNCH ONBOARDING MODAL -->
+  <div id="onboarding-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="step-dots">
+        <div id="ob-dot-1" class="step-dot active"></div>
+        <div id="ob-dot-2" class="step-dot"></div>
+        <div id="ob-dot-3" class="step-dot"></div>
+      </div>
+
+      <div id="ob-step-1">
+        <h2 style="margin:0 0 0.35rem;">إعداد ملف اللاعب السريع</h2>
+        <p class="field-hint" style="margin:0 0 0.9rem;">نستخدم هذه البيانات لتخصيص تحمية الـ 5 دقائق داخل التطبيق فقط.</p>
+
+        <div class="field-group" style="margin-bottom:0.85rem;">
+          <div class="field-label">ما اللعبة التي تلعبها؟</div>
+          <div id="ob-game-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-val="pubg">PUBG Mobile</button>
+            <button type="button" class="pill-btn" data-val="codm">Call of Duty Mobile</button>
+            <button type="button" class="pill-btn" data-val="other">أخرى</button>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:0.85rem;">
+          <div class="field-label">عدد الأصابع المستخدمة</div>
+          <div id="ob-fingers-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-val="2">2 أصابع</button>
+            <button type="button" class="pill-btn" data-val="3">3 أصابع</button>
+            <button type="button" class="pill-btn" data-val="4">4 أصابع</button>
+            <button type="button" class="pill-btn" data-val="5+">5+ أصابع</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">هل تستخدم الجايروسكوب؟</div>
+          <div id="ob-gyro-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-val="off">لا أستخدمه</button>
+            <button type="button" class="pill-btn" data-val="ads">عند فتح السكوب</button>
+            <button type="button" class="pill-btn" data-val="always">دائماً</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ob-step-2" class="hidden">
+        <h2 style="margin:0 0 0.35rem;">حساسية السكوبات</h2>
+        <p class="field-hint" style="margin:0 0 0.85rem;">تم ملء قيم مناسبة للعبتك، ويمكنك تعديل أي سكوب الآن أو لاحقاً من الإعدادات.</p>
+        <div id="ob-sens-list" class="sens-list" style="max-height:52dvh;overflow-y:auto;"></div>
+      </div>
+
+      <div id="ob-step-3" class="hidden">
+        <h2 style="margin:0 0 0.35rem;">الأداء ونقطة التركيز</h2>
+        <p class="field-hint" style="margin:0 0 0.9rem;">أخبرنا بمعدل الإطارات وأكبر تحدٍ يواجهك لنبدأ التحمية بالتركيز الصحيح.</p>
+
+        <div class="field-group" style="margin-bottom:0.9rem;">
+          <div class="field-label">معدل الإطارات الذي تلعب عليه</div>
+          <div id="ob-fps-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-val="30">30 FPS</button>
+            <button type="button" class="pill-btn" data-val="40">40 FPS</button>
+            <button type="button" class="pill-btn" data-val="60">60 FPS</button>
+            <button type="button" class="pill-btn" data-val="90">90 FPS</button>
+            <button type="button" class="pill-btn" data-val="120">120 FPS</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">أكثر شيء تعاني منه داخل اللعبة</div>
+          <div id="ob-weakness-pills" class="pill-group">
+            <button type="button" class="pill-btn" data-val="slow">بطء التصويب</button>
+            <button type="button" class="pill-btn" data-val="overshoot">تجاوز الهدف</button>
+            <button type="button" class="pill-btn" data-val="tracking">ضعف التتبّع</button>
+            <button type="button" class="pill-btn" data-val="recoil">صعوبة التحكم بالارتداد</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="ob-prev-btn" class="cta-secondary hidden">السابق</button>
+        <button type="button" id="ob-next-btn" class="cta-primary" style="margin-right:auto;">التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN 3D ARENA OVERLAY -->
+  <div id="arena-overlay" class="arena-overlay hidden">
+    <div id="arena-canvas-host" class="arena-canvas-host"></div>
+
+    <div class="reticle-layer">
+      <div id="scope-vignette" class="scope-vignette"></div>
+      <svg id="crosshair-svg" class="crosshair-svg" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="2.2" fill="#00E5FF"/>
+        <path d="M40 16V29M40 51V64M16 40H29M51 40H64" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg id="hitmarker-x" class="hitmarker-x" viewBox="0 0 40 40" fill="none">
+        <path d="M8 8L15 15M32 8L25 15M8 32L15 25M32 32L25 25" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <div id="hit-popup" class="hit-popup"></div>
+      <svg id="arrow-left" class="offscreen-arrow left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 18l-6-6 6-6"/></svg>
+      <svg id="arrow-right" class="offscreen-arrow right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 18l6-6-6-6"/></svg>
+    </div>
+
+    <div class="arena-hud-top">
+      <div class="hud-row">
+        <div class="hud-cluster">
+          <div class="hud-pill">الوقت <strong id="hud-timer">05:00</strong></div>
+          <div class="hud-pill" id="hud-drill-name">أهداف ثابتة</div>
+        </div>
+        <div class="hud-cluster">
+          <div class="hud-pill">النتيجة <strong id="hud-score">0</strong></div>
+          <div class="hud-pill">التقدم <strong id="hud-progress-pct">0%</strong></div>
+          <div class="hud-pill" id="hud-fps">60 FPS</div>
+          <button type="button" id="btn-recenter" class="hud-btn">توسيط</button>
+          <button type="button" id="btn-pause" class="hud-btn">إيقاف</button>
+        </div>
+      </div>
+
+      <div class="hud-progress-track">
+        <div class="hud-progress-seg"><div class="hud-progress-fill"></div></div>
+        <div class="hud-progress-seg"><div class="hud-progress-fill"></div></div>
+        <div class="hud-progress-seg"><div class="hud-progress-fill"></div></div>
+        <div class="hud-progress-seg"><div class="hud-progress-fill"></div></div>
+        <div class="hud-progress-seg"><div class="hud-progress-fill"></div></div>
+      </div>
+
+      <div id="adaptive-banner" class="adaptive-banner"></div>
+    </div>
+
+    <div id="hud-scope-strip" class="hud-scope-strip"></div>
+
+    <button type="button" id="btn-fire" class="fire-btn right-claw">إطلاق</button>
+    <button type="button" id="btn-ads" class="ads-btn">سكوب</button>
+
+    <div id="countdown-modal" class="center-modal hidden">
+      <div>
+        <div id="countdown-num" class="countdown-num">3</div>
+        <div id="countdown-sub" class="countdown-sub">استعد</div>
+      </div>
+    </div>
+
+    <div id="pause-modal" class="center-modal hidden">
+      <div class="pause-card">
+        <h3 style="margin:0;">إيقاف مؤقت</h3>
+        <p class="field-hint" style="margin:0;">يمكنك متابعة الجلسة أو العودة للقائمة الرئيسية.</p>
+        <button type="button" id="pause-resume-btn" class="cta-primary" style="width:100%;">متابعة التدريب</button>
+        <button type="button" id="pause-exit-btn" class="cta-secondary" style="width:100%;">إنهاء الجلسة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-bar" class="toast-bar"></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/engine3d.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
